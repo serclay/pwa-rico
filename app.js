@@ -236,10 +236,15 @@
     eyeOpenIcon: document.getElementById('eyeOpenIcon'),
     eyeClosedIcon: document.getElementById('eyeClosedIcon'),
     installBtn: document.getElementById('installBtn'),
-    simBadgeBtn: document.getElementById('simBadgeBtn'),
-    simSettingsBtn: document.getElementById('simSettingsBtn'),
     openSimFromBanner: document.getElementById('openSimFromBanner'),
     perfInfoBtn: document.getElementById('perfInfoBtn'),
+    simPanelCurrent: document.getElementById('simPanelCurrent'),
+    simPanelCountdown: document.getElementById('simPanelCountdown'),
+    simPanelMin: document.getElementById('simPanelMin'),
+    simPanelMax: document.getElementById('simPanelMax'),
+    simPanelLog: document.getElementById('simPanelLog'),
+    tabForceTickBtn: document.getElementById('tabForceTickBtn'),
+    tabResetSimBtn: document.getElementById('tabResetSimBtn'),
     sheetBackdrop: document.getElementById('sheetBackdrop'),
     sheetTitle: document.getElementById('sheetTitle'),
     sheetBody: document.getElementById('sheetBody'),
@@ -284,6 +289,9 @@
     const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
     const sec = String(totalSec % 60).padStart(2, '0');
     el.updatedMeta.textContent = `Atualizado hoje às ${fmtTime(state.lastTickAt)} • próx. variação em ${min}:${sec}`;
+    if (el.simPanelCountdown) {
+      el.simPanelCountdown.textContent = `Próxima variação automática em ${min}:${sec}`;
+    }
   }
 
   function renderBalance(animate) {
@@ -433,11 +441,28 @@
     el.eyeClosedIcon.classList.toggle('hidden', !state.privacyHidden);
   }
 
+  function renderSimulatorTab() {
+    if (!el.simPanelCurrent) return;
+    el.simPanelCurrent.textContent = fmtBRL(state.currentValue);
+    el.simPanelMin.textContent = fmtBRL(SIM_CONFIG.minVal);
+    el.simPanelMax.textContent = fmtBRL(SIM_CONFIG.maxVal);
+
+    const recent = [...state.history].slice(-10).reverse();
+    el.simPanelLog.innerHTML = recent
+      .map((item) => {
+        const sign = item.pct > 0 ? '+' : '';
+        const pctStr = item.pct === 0 ? 'base' : `${sign}${item.pct.toFixed(2).replace('.', ',')}%`;
+        return `<div class="tick-log-row"><span>${fmtTime(item.ts)}</span><strong>${fmtBRL(item.value)}</strong><span>${pctStr}</span></div>`;
+      })
+      .join('');
+  }
+
   function renderAll(animate = false) {
     renderBalance(animate);
     renderCountdown();
     renderChart();
     renderPortfolio();
+    renderSimulatorTab();
     renderPrivacy();
   }
 
@@ -524,9 +549,17 @@
     renderPrivacy();
   });
 
-  el.simBadgeBtn.addEventListener('click', openSimulatorSheet);
-  el.simSettingsBtn.addEventListener('click', openSimulatorSheet);
-  el.openSimFromBanner.addEventListener('click', openSimulatorSheet);
+  el.openSimFromBanner.addEventListener('click', () => switchTab('produtos'));
+
+  el.tabForceTickBtn.addEventListener('click', () => {
+    applySimulationTick(Date.now(), true);
+  });
+
+  el.tabResetSimBtn.addEventListener('click', () => {
+    state = createInitialState();
+    saveState();
+    renderAll(true);
+  });
 
   el.perfInfoBtn.addEventListener('click', () => {
     openSheet(

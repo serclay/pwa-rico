@@ -1056,6 +1056,33 @@ body.privacy-hidden .sensitive {
   flex: 1;
 }
 
+/* Simulator Tab (Produtos) */
+.sim-tab-wrap {
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-tab-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sim-tab-card {
+  margin: 0;
+  padding: 18px 16px;
+}
+
+.sim-tab-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
 .hidden {
   display: none !important;
 }
