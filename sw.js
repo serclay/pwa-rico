@@ -1,9 +1,9 @@
-const CACHE_NAME = 'vertice-pwa-v8';
+const CACHE_NAME = 'vertice-pwa-v9';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=9',
+  './app.js?v=9',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -36,8 +36,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first when online (so GitHub Pages updates appear immediately),
-  // with automatic offline cache fallback.
   event.respondWith(
     fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
@@ -47,6 +45,10 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request).then(
+          (cached) => cached || caches.match(event.request, { ignoreSearch: true })
+        )
+      )
   );
 });

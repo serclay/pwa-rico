@@ -256,6 +256,7 @@
 
   // Renderers
   function renderStories() {
+    if (!el.storiesStrip) return;
     el.storiesStrip.innerHTML = STORIES.map(
       (s, idx) => `
         <button class="story-item" type="button" data-story="${idx}">
@@ -270,6 +271,7 @@
   }
 
   function renderServices() {
+    if (!el.servicesList) return;
     el.servicesList.innerHTML = SERVICES.map(
       (s, idx) => `
         <button class="service-row" type="button" data-service="${idx}">
@@ -543,32 +545,32 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.goto));
   });
 
-  el.privacyBtn.addEventListener('click', () => {
+  el.privacyBtn?.addEventListener('click', () => {
     state.privacyHidden = !state.privacyHidden;
     saveState();
     renderPrivacy();
   });
 
-  el.openSimFromBanner.addEventListener('click', () => switchTab('produtos'));
+  el.openSimFromBanner?.addEventListener('click', () => switchTab('produtos'));
 
-  el.tabForceTickBtn.addEventListener('click', () => {
+  el.tabForceTickBtn?.addEventListener('click', () => {
     applySimulationTick(Date.now(), true);
   });
 
-  el.tabResetSimBtn.addEventListener('click', () => {
+  el.tabResetSimBtn?.addEventListener('click', () => {
     state = createInitialState();
     saveState();
     renderAll(true);
   });
 
-  el.perfInfoBtn.addEventListener('click', () => {
+  el.perfInfoBtn?.addEventListener('click', () => {
     openSheet(
       'Rentabilidade Simulada',
       `<p>A rentabilidade exibida é calculada localmente sobre a referência fictícia de <strong>${fmtBRL(SIM_CONFIG.baseReference)}</strong> e atualizada automaticamente conforme o valor principal varia entre <strong>${fmtBRL(SIM_CONFIG.minVal)}</strong> e <strong>${fmtBRL(SIM_CONFIG.maxVal)}</strong>.</p>`
     );
   });
 
-  el.portfolioPills.addEventListener('click', (e) => {
+  el.portfolioPills?.addEventListener('click', (e) => {
     const btn = e.target.closest('.pill');
     if (!btn) return;
     state.activePortfolioView = btn.dataset.view;
@@ -576,7 +578,7 @@
     renderPortfolio();
   });
 
-  el.storiesStrip.addEventListener('click', (e) => {
+  el.storiesStrip?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-story]');
     if (!btn) return;
     const story = STORIES[Number(btn.dataset.story)];
@@ -584,7 +586,7 @@
     openSheet(`${story.icon} ${story.label}`, `<p>${story.desc}</p><p class="tiny-muted">Conteúdo ilustrativo do protótipo Vértice Invest.</p>`);
   });
 
-  el.assetList.addEventListener('click', (e) => {
+  el.assetList?.addEventListener('click', (e) => {
     const row = e.target.closest('[data-asset-idx]');
     if (!row) return;
     const list = PORTFOLIO_VIEWS[row.dataset.assetView] || [];
@@ -604,7 +606,7 @@
     );
   });
 
-  el.servicesList.addEventListener('click', (e) => {
+  el.servicesList?.addEventListener('click', (e) => {
     const row = e.target.closest('[data-service]');
     if (!row) return;
     const svc = SERVICES[Number(row.dataset.service)];
@@ -625,8 +627,8 @@
     });
   });
 
-  el.sheetCloseBtn.addEventListener('click', closeSheet);
-  el.sheetBackdrop.addEventListener('click', (e) => {
+  el.sheetCloseBtn?.addEventListener('click', closeSheet);
+  el.sheetBackdrop?.addEventListener('click', (e) => {
     if (e.target === el.sheetBackdrop) closeSheet();
   });
 
@@ -634,19 +636,19 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    el.installBtn.classList.remove('hidden');
+    el.installBtn?.classList.remove('hidden');
   });
 
-  el.installBtn.addEventListener('click', async () => {
+  el.installBtn?.addEventListener('click', async () => {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-    el.installBtn.classList.add('hidden');
+    el.installBtn?.classList.add('hidden');
   });
 
   window.addEventListener('appinstalled', () => {
-    el.installBtn.classList.add('hidden');
+    el.installBtn?.classList.add('hidden');
   });
 
   // Register Service Worker (relative path works on GitHub Pages /pwa-rico/)
