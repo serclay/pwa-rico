@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060336" />
+  <meta name="description" content="Vértice Invest — Protótipo fictício de aplicativo de investimentos em PWA offline." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Vértice Invest • Protótipo PWA</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="top-bar">
+      <div class="user-group">
+        <div class="avatar" aria-hidden="true">VD</div>
+        <div class="user-meta">
+          <div class="brand-row">
+            <span class="user-name">Vértice Demo</span>
+            <button id="simBadgeBtn" class="sim-pill" type="button" title="Abrir painel do simulador">
+              <span class="sim-dot"></span>
+              SIMULAÇÃO
+            </button>
+          </div>
+          <span class="brand-sub">Protótipo Fictício • Offline</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="installBtn" class="icon-btn install-btn hidden" type="button" aria-label="Instalar aplicativo" title="Instalar no Android">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          </svg>
+        </button>
+        <button id="privacyBtn" class="icon-btn" type="button" aria-label="Ocultar ou mostrar valores" title="Ocultar/mostrar valores">
+          <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eyeClosedIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A10.4 10.4 0 0112 5c6.2 0 10 7 10 7a18.2 18.2 0 01-3.1 4.1M6.6 6.6C3.9 8.5 2 12 2 12s3.8 7 10 7c1.6 0 3.1-.4 4.4-1"/>
+          </svg>
+        </button>
+        <button id="simSettingsBtn" class="icon-btn" type="button" aria-label="Configurações da simulação" title="Controle da simulação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 6v6l4 2"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content">
+      <!-- TAB: INVESTIMENTOS -->
+      <section id="tab-investimentos" class="tab-view active" aria-label="Investimentos">
+        <!-- Highlights / Stories Strip -->
+        <div class="stories-strip" id="storiesStrip" aria-label="Destaques do protótipo"></div>
+
+        <!-- Primary Simulated Balance Block -->
+        <section class="balance-section">
+          <div class="balance-label-row">
+            <p class="balance-title">Total simulado + Conta</p>
+            <span class="proto-tag">Fictício</span>
+          </div>
+          <p class="balance-updated" id="updatedMeta">
+            Atualizado hoje às --h-- • próx. variação em 03:00
+          </p>
+
+          <div class="balance-value-wrap">
+            <h1 class="balance-value sensitive" id="mainBalance">R$ 97.371,56</h1>
+            <span class="tick-badge neutral" id="lastTickBadge">Inicial</span>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" type="button" data-sheet="investir">Simular aporte</button>
+            <button class="btn-secondary" type="button" data-sheet="resgatar">Simular resgate</button>
+          </div>
+        </section>
+
+        <!-- Return & Interactive Evolution Chart -->
+        <section class="performance-section">
+          <div class="perf-header">
+            <span class="perf-label">Rentabilidade simulada</span>
+            <button class="info-circle" type="button" id="perfInfoBtn" aria-label="Sobre rentabilidade simulada">i</button>
+          </div>
+          <div class="perf-metrics">
+            <span class="perf-amount sensitive" id="perfAmount">R$ 0,00</span>
+            <span class="perf-pct" id="perfPct">▲ 0,00%</span>
+            <span class="cdi-pill" id="cdiPill">
+              <span class="cdi-dot"></span>
+              <span id="cdiText">108,40% do CDI</span>
+            </span>
+          </div>
+
+          <div class="chart-card">
+            <svg id="evolutionChart" class="evolution-svg" viewBox="0 0 360 140" preserveAspectRatio="none" role="img" aria-label="Gráfico de evolução simulada"></svg>
+            <div class="chart-x-labels" id="chartLabels">
+              <span>Jan/26</span>
+              <span>Abr/26</span>
+              <span>Jul/26</span>
+              <span>Out/26</span>
+              <span>Dez/26</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simulated Cash Account Card -->
+        <section class="surface-card account-card">
+          <button class="account-top" type="button" data-sheet="conta-saldo">
+            <div class="account-left">
+              <div class="circle-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17V7m0 0l-3 3m3-3l3 3M17 7v10m0 0l-3-3m3 3l3-3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="muted-label">Saldo conta simulada</p>
+                <p class="card-amount sensitive">R$ 1.840,50</p>
+                <p class="tiny-muted" id="accountDateLabel">Atualizado hoje</p>
+              </div>
+            </div>
+            <span class="chevron" aria-hidden="true">›</span>
+          </button>
+
+          <div class="card-divider"></div>
+
+          <div class="account-bottom">
+            <div>
+              <p class="muted-label">Lançamentos futuros</p>
+              <p class="card-subamount sensitive">R$ 3.450,00</p>
+            </div>
+            <span class="status-pill">
+              <span class="status-dot"></span>
+              Processando
+            </span>
+          </div>
+        </section>
+
+        <!-- Featured Banner (Fictional) -->
+        <section class="section-block">
+          <h2 class="section-heading">Para você</h2>
+          <div class="promo-banner">
+            <div class="promo-copy">
+              <span class="promo-kicker">PROTÓTIPO VÉRTICE</span>
+              <h3>Organize suas metas financeiras em um só lugar.</h3>
+              <p>Acompanhe a simulação offline e teste cenários de alocação no seu ritmo.</p>
+              <button class="promo-cta" type="button" id="openSimFromBanner">Abrir simulador</button>
+            </div>
+            <div class="promo-art" aria-hidden="true">
+              <div class="art-ring"></div>
+              <div class="art-bars">
+                <span style="height: 36%"></span>
+                <span style="height: 58%"></span>
+                <span style="height: 82%"></span>
+                <span style="height: 68%"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Portfolio Breakdown -->
+        <section class="section-block">
+          <h2 class="section-heading">Minha carteira</h2>
+          <div class="filter-pills" id="portfolioPills" role="tablist" aria-label="Visualização da carteira">
+            <button class="pill" data-view="classe" role="tab" aria-selected="false">Classe</button>
+            <button class="pill active" data-view="produto" role="tab" aria-selected="true">Produto</button>
+            <button class="pill" data-view="liquidez" role="tab" aria-selected="false">Liquidez</button>
+            <button class="pill" data-view="ativos" role="tab" aria-selected="false">Ativos</button>
+            <button class="pill" data-view="objetivos" role="tab" aria-selected="false">Objetivos</button>
+          </div>
+
+          <div class="portfolio-summary">
+            <div class="donut-wrap">
+              <svg id="portfolioDonut" viewBox="0 0 100 100" class="donut-svg" aria-hidden="true"></svg>
+            </div>
+            <div class="portfolio-summary-text">
+              <p class="muted-label" id="portfolioCountLabel">Total simulado • 6 Produtos</p>
+              <p class="portfolio-total sensitive" id="portfolioTotalValue">R$ 95.531,06</p>
+              <p class="tiny-muted" id="portfolioUpdatedDate">Atualizado hoje • valores fictícios</p>
+            </div>
+          </div>
+
+          <div class="asset-list" id="assetList"></div>
+        </section>
+
+        <!-- Services List -->
+        <section class="section-block services-block">
+          <div class="section-header-row">
+            <h2 class="section-heading">Serviços</h2>
+            <button class="text-link-btn" type="button" data-sheet="servicos-mais">Mostrar mais →</button>
+          </div>
+
+          <div class="surface-card services-card" id="servicesList"></div>
+        </section>
+      </section>
+
+      <!-- PLACEHOLDER TABS (prontas para as próximas instruções) -->
+      <section id="tab-conta" class="tab-view" aria-label="Conta">
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">💳</div>
+          <h2>Aba Conta</h2>
+          <p>Espaço reservado no protótipo fictício <strong>Vértice Invest</strong>. Envie as instruções desta aba quando quiser que eu monte as telas e interações.</p>
+          <button class="btn-secondary" type="button" data-goto="investimentos">Voltar para Investimentos</button>
+        </div>
+      </section>
+
+      <section id="tab-mercado" class="tab-view" aria-label="Mercado">
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">📈</div>
+          <h2>Aba Mercado</h2>
+          <p>Espaço reservado para cotações fictícias, lista de ativos e simulador de ordens. Aguardando suas definições.</p>
+          <button class="btn-secondary" type="button" data-goto="investimentos">Voltar para Investimentos</button>
+        </div>
+      </section>
+
+      <section id="tab-produtos" class="tab-view" aria-label="Produtos">
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">🧩</div>
+          <h2>Aba Produtos</h2>
+          <p>Espaço reservado para catálogo fictício de Renda Fixa, Fundos e Previdência. Aguardando suas definições.</p>
+          <button class="btn-secondary" type="button" data-goto="investimentos">Voltar para Investimentos</button>
+        </div>
+      </section>
+
+      <section id="tab-patrimonio" class="tab-view" aria-label="Patrimônio">
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">📊</div>
+          <h2>Aba Patrimônio</h2>
+          <p>Espaço reservado para histórico consolidado, evolução mensal e relatórios simulados. Aguardando suas definições.</p>
+          <button class="btn-secondary" type="button" data-goto="investimentos">Voltar para Investimentos</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-tab="investimentos" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M8 15v-3m4 3V9m4 6v-5"/>
+        </svg>
+        <span>Investimentos</span>
+      </button>
+      <button class="nav-item" data-tab="conta" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v10m2.5-7.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/>
+        </svg>
+        <span>Conta</span>
+      </button>
+      <button class="nav-item" data-tab="mercado" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M6 5v14M6 8h2v6H6V8Zm6-3v14m0-10h2v7h-2V9Zm6-4v14m0-12h2v5h-2V7Z"/>
+        </svg>
+        <span>Mercado</span>
+      </button>
+      <button class="nav-item" data-tab="produtos" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/>
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/>
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/>
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>
+        </svg>
+        <span>Produtos</span>
+      </button>
+      <button class="nav-item" data-tab="patrimonio" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M4 19h16M6 16v-3m4 3v-5m4 5V9m4 7v-8M5 10l5-3 4 2 5-4"/>
+        </svg>
+        <span>Patrimônio</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Interactive Bottom Sheet Modal -->
+  <div id="sheetBackdrop" class="sheet-backdrop hidden" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="sheetTitle">Detalhes</h3>
+        <button id="sheetCloseBtn" class="sheet-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
