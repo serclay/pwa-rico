@@ -236,15 +236,10 @@
     eyeOpenIcon: document.getElementById('eyeOpenIcon'),
     eyeClosedIcon: document.getElementById('eyeClosedIcon'),
     installBtn: document.getElementById('installBtn'),
+    simBadgeBtn: document.getElementById('simBadgeBtn'),
+    simSettingsBtn: document.getElementById('simSettingsBtn'),
     openSimFromBanner: document.getElementById('openSimFromBanner'),
     perfInfoBtn: document.getElementById('perfInfoBtn'),
-    simPanelCurrent: document.getElementById('simPanelCurrent'),
-    simPanelCountdown: document.getElementById('simPanelCountdown'),
-    simPanelMin: document.getElementById('simPanelMin'),
-    simPanelMax: document.getElementById('simPanelMax'),
-    simPanelLog: document.getElementById('simPanelLog'),
-    tabForceTickBtn: document.getElementById('tabForceTickBtn'),
-    tabResetSimBtn: document.getElementById('tabResetSimBtn'),
     sheetBackdrop: document.getElementById('sheetBackdrop'),
     sheetTitle: document.getElementById('sheetTitle'),
     sheetBody: document.getElementById('sheetBody'),
@@ -289,9 +284,6 @@
     const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
     const sec = String(totalSec % 60).padStart(2, '0');
     el.updatedMeta.textContent = `Atualizado hoje às ${fmtTime(state.lastTickAt)} • próx. variação em ${min}:${sec}`;
-    if (el.simPanelCountdown) {
-      el.simPanelCountdown.textContent = `Próxima variação automática em ${min}:${sec}`;
-    }
   }
 
   function renderBalance(animate) {
@@ -359,16 +351,16 @@
     el.evolutionChart.innerHTML = `
       <defs>
         <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ef4a2b" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#ef4a2b" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
       <line x1="${padX}" y1="${baseLineY.toFixed(1)}" x2="${W - padX}" y2="${baseLineY.toFixed(1)}"
-            stroke="rgba(163,160,199,0.28)" stroke-dasharray="4 4" stroke-width="1"/>
+            stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" stroke-width="1"/>
       <path d="${areaD}" fill="url(#areaGrad)"/>
-      <path d="${lineD}" fill="none" stroke="#ff6b4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="6" fill="rgba(255,107,74,0.28)"/>
-      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#ef4a2b" stroke-width="1.8"/>
+      <path d="${lineD}" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="6" fill="rgba(52,211,153,0.25)"/>
+      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
     `;
   }
 
@@ -441,28 +433,11 @@
     el.eyeClosedIcon.classList.toggle('hidden', !state.privacyHidden);
   }
 
-  function renderSimulatorTab() {
-    if (!el.simPanelCurrent) return;
-    el.simPanelCurrent.textContent = fmtBRL(state.currentValue);
-    el.simPanelMin.textContent = fmtBRL(SIM_CONFIG.minVal);
-    el.simPanelMax.textContent = fmtBRL(SIM_CONFIG.maxVal);
-
-    const recent = [...state.history].slice(-10).reverse();
-    el.simPanelLog.innerHTML = recent
-      .map((item) => {
-        const sign = item.pct > 0 ? '+' : '';
-        const pctStr = item.pct === 0 ? 'base' : `${sign}${item.pct.toFixed(2).replace('.', ',')}%`;
-        return `<div class="tick-log-row"><span>${fmtTime(item.ts)}</span><strong>${fmtBRL(item.value)}</strong><span>${pctStr}</span></div>`;
-      })
-      .join('');
-  }
-
   function renderAll(animate = false) {
     renderBalance(animate);
     renderCountdown();
     renderChart();
     renderPortfolio();
-    renderSimulatorTab();
     renderPrivacy();
   }
 
@@ -549,17 +524,9 @@
     renderPrivacy();
   });
 
-  el.openSimFromBanner.addEventListener('click', () => switchTab('produtos'));
-
-  el.tabForceTickBtn.addEventListener('click', () => {
-    applySimulationTick(Date.now(), true);
-  });
-
-  el.tabResetSimBtn.addEventListener('click', () => {
-    state = createInitialState();
-    saveState();
-    renderAll(true);
-  });
+  el.simBadgeBtn.addEventListener('click', openSimulatorSheet);
+  el.simSettingsBtn.addEventListener('click', openSimulatorSheet);
+  el.openSimFromBanner.addEventListener('click', openSimulatorSheet);
 
   el.perfInfoBtn.addEventListener('click', () => {
     openSheet(

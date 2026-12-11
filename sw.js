@@ -1,4 +1,4 @@
-Protótipo CACHE_NAME = 'vertice-pwa-v5';
+const CACHE_NAME = 'vertice-pwa-v2';
 const ASSETS = [
   './',
   './index.html',

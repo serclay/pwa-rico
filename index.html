@@ -18,11 +18,16 @@
     <!-- Sticky Header -->
     <header class="top-bar">
       <div class="user-group">
-        <div class="avatar" aria-hidden="true">SP</div>
+        <div class="avatar" aria-hidden="true">VD</div>
         <div class="user-meta">
           <div class="brand-row">
-            <span class="user-name">Sergio</span>
+            <span class="user-name">Vértice Demo</span>
+            <button id="simBadgeBtn" class="sim-pill" type="button" title="Abrir painel do simulador">
+              <span class="sim-dot"></span>
+              SIMULAÇÃO
+            </button>
           </div>
+          <span class="brand-sub">Protótipo Fictício • Offline</span>
         </div>
       </div>
 
@@ -39,6 +44,12 @@
           </svg>
           <svg id="eyeClosedIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A10.4 10.4 0 0112 5c6.2 0 10 7 10 7a18.2 18.2 0 01-3.1 4.1M6.6 6.6C3.9 8.5 2 12 2 12s3.8 7 10 7c1.6 0 3.1-.4 4.4-1"/>
+          </svg>
+        </button>
+        <button id="simSettingsBtn" class="icon-btn" type="button" aria-label="Configurações da simulação" title="Controle da simulação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 6v6l4 2"/>
+            <circle cx="12" cy="12" r="9"/>
           </svg>
         </button>
       </div>
@@ -208,43 +219,12 @@
         </div>
       </section>
 
-      <section id="tab-produtos" class="tab-view" aria-label="Produtos e Simulador">
-        <div class="sim-tab-wrap">
-          <div class="sim-tab-header">
-            <div>
-              <h2 class="section-heading" style="margin-bottom:4px;">Painel do Simulador</h2>
-              <p class="tiny-muted">Controle da variação automática do protótipo fictício</p>
-            </div>
-            <span class="sim-pill">
-              <span class="sim-dot"></span>
-              ATIVO
-            </span>
-          </div>
-
-          <div class="surface-card sim-tab-card">
-            <p class="muted-label">Valor simulado atual</p>
-            <p class="sim-tab-value sensitive" id="simPanelCurrent">R$ 97.371,56</p>
-            <p class="tiny-muted" id="simPanelCountdown">Próxima variação automática em 03:00</p>
-
-            <div class="sim-kv-grid" style="margin-top:16px;">
-              <div class="sim-kv"><span>Intervalo automático</span><strong>A cada 3 minutos</strong></div>
-              <div class="sim-kv"><span>Passo por variação</span><strong>0,01% a 2,00% (±)</strong></div>
-              <div class="sim-kv"><span>Limite mínimo</span><strong id="simPanelMin">R$ 93.528,25</strong></div>
-              <div class="sim-kv"><span>Limite máximo</span><strong id="simPanelMax">R$ 101.214,87</strong></div>
-            </div>
-
-            <div class="sheet-actions" style="margin-top:16px;">
-              <button id="tabForceTickBtn" class="btn-primary" type="button">Simular variação agora</button>
-              <button id="tabResetSimBtn" class="btn-secondary" type="button">Reiniciar histórico</button>
-            </div>
-          </div>
-
-          <div class="surface-card sim-tab-card">
-            <p class="muted-label" style="margin-bottom:10px;">Últimas variações simuladas</p>
-            <div class="tick-log" id="simPanelLog"></div>
-          </div>
-
-          <button class="btn-secondary" style="width:100%;" type="button" data-goto="investimentos">Voltar para Investimentos</button>
+      <section id="tab-produtos" class="tab-view" aria-label="Produtos">
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">🧩</div>
+          <h2>Aba Produtos</h2>
+          <p>Espaço reservado para catálogo fictício de Renda Fixa, Fundos e Previdência. Aguardando suas definições.</p>
+          <button class="btn-secondary" type="button" data-goto="investimentos">Voltar para Investimentos</button>
         </div>
       </section>
 
