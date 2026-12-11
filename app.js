@@ -351,16 +351,16 @@
     el.evolutionChart.innerHTML = `
       <defs>
         <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0.0"/>
         </linearGradient>
       </defs>
       <line x1="${padX}" y1="${baseLineY.toFixed(1)}" x2="${W - padX}" y2="${baseLineY.toFixed(1)}"
-            stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" stroke-width="1"/>
+            stroke="rgba(163,160,199,0.28)" stroke-dasharray="4 4" stroke-width="1"/>
       <path d="${areaD}" fill="url(#areaGrad)"/>
-      <path d="${lineD}" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="6" fill="rgba(52,211,153,0.25)"/>
-      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.4" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+      <path d="${lineD}" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="6" fill="rgba(251,146,60,0.28)"/>
+      <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.4" fill="#ffffff" stroke="#f97316" stroke-width="1.8"/>
     `;
   }
 
