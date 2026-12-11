@@ -619,9 +619,19 @@
   // Register Service Worker (relative path works on GitHub Pages /pwa-rico/)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
-        // Ignore registration errors in unsupported contexts
+      let reloadedForSw = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloadedForSw) return;
+        reloadedForSw = true;
+        window.location.reload();
       });
+
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update())
+        .catch(() => {
+          // Ignore registration errors in unsupported contexts
+        });
     });
   }
 
