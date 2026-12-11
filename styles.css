@@ -6,9 +6,9 @@
   --text: #ffffff;
   --text-muted: #a3a0c7;
   --text-soft: #7d7aa6;
-  --accent: #10b981;
-  --accent-2: #06b6d4;
-  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent: #ef4a2b;
+  --accent-2: #ff6b3d;
+  --accent-soft: rgba(239, 74, 43, 0.18);
   --danger: #f43f5e;
   --danger-soft: rgba(244, 63, 94, 0.16);
   --warning: #f59e0b;
@@ -75,9 +75,9 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.25));
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  color: #a7f3d0;
+  background: linear-gradient(135deg, rgba(239, 74, 43, 0.24), rgba(255, 107, 61, 0.26));
+  border: 1px solid rgba(239, 74, 43, 0.52);
+  color: #ffd0c4;
   font-weight: 700;
   font-size: 0.88rem;
   display: grid;
@@ -114,9 +114,9 @@ body {
   gap: 5px;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.14);
-  color: #6ee7b7;
+  border: 1px solid rgba(239, 74, 43, 0.55);
+  background: rgba(239, 74, 43, 0.16);
+  color: #ff9c85;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -167,8 +167,8 @@ body {
 
 .install-btn {
   background: var(--accent-soft);
-  border-color: rgba(16, 185, 129, 0.5);
-  color: #6ee7b7;
+  border-color: rgba(239, 74, 43, 0.55);
+  color: #ff9c85;
 }
 
 /* Main Content */
@@ -237,7 +237,7 @@ body {
   position: absolute;
   bottom: -4px;
   background: var(--accent);
-  color: #042f2e;
+  color: #ffffff;
   font-size: 0.6rem;
   font-weight: 800;
   padding: 1px 6px;
@@ -318,7 +318,7 @@ body {
 }
 
 .tick-badge.up {
-  background: var(--accent-soft);
+  background: rgba(52, 211, 153, 0.16);
   color: #34d399;
 }
 
@@ -356,7 +356,7 @@ body {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #03201b;
+  color: #ffffff;
 }
 
 .btn-secondary {
@@ -592,7 +592,7 @@ body {
 .text-link-btn {
   background: none;
   border: none;
-  color: #34d399;
+  color: #ff6b4a;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -602,7 +602,7 @@ body {
 .promo-banner {
   border-radius: var(--radius-lg);
   padding: 20px 18px;
-  background: linear-gradient(135deg, #065f46 0%, #0e7490 55%, #1e3a8a 100%);
+  background: linear-gradient(135deg, #c9341a 0%, #ef4a2b 52%, #1e1b66 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -622,7 +622,7 @@ body {
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #a7f3d0;
+  color: #ffd0c4;
   margin-bottom: 6px;
 }
 
@@ -1054,6 +1054,33 @@ body.privacy-hidden .sensitive {
 
 .sheet-actions button {
   flex: 1;
+}
+
+/* Simulator Tab (Produtos) */
+.sim-tab-wrap {
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-tab-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sim-tab-card {
+  margin: 0;
+  padding: 18px 16px;
+}
+
+.sim-tab-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
 }
 
 .hidden {
